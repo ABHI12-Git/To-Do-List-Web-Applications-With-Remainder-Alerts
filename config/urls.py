@@ -30,13 +30,32 @@ schema_view = get_schema_view(
     public=True,
     permission_classes=(permissions.AllowAny,),
 )
-
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/auth/', include('apps.accounts.urls')),
+    # path("api/", include("tasks.urls")),
+    path("api/", include("apps.tasks.urls")),
+
+
+
+    # AUTH / USERS
+    path('api/auth/', include('apps.accounts.urls')),  
+    path('api/auth/', include('apps.tasks.urls')),
+    # path('api/auth/me/', include('apps.accounts_me.urls')),
+    # path('api/auth/categories/', include('apps.tasks.urls.category.urls')),
+    # path('api/auth/', include('apps.accounts_users.urls')),   # users CRUD
+
+    # CORE APPS
     path('api/tasks/', include('apps.tasks.urls')),
     path('api/notifications/', include('apps.notifications.urls')),
-    re_path(r'^api/docs(?P<format>\.json|\.yaml)$', schema_view.without_ui(cache_timeout=0), name='schema-json'),
-    path('api/docs/', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
-    path('api/redoc/', schema_view.with_ui('redoc', cache_timeout=0), name='schema-redoc'),
+
+    # DOCS
+    re_path(r'^api/docs(?P<format>\.json|\.yaml)$',
+            schema_view.without_ui(cache_timeout=0),
+            name='schema-json'),
+
+    path('api/docs/', schema_view.with_ui('swagger', cache_timeout=0),
+         name='schema-swagger-ui'),
+
+    path('api/redoc/', schema_view.with_ui('redoc', cache_timeout=0),
+         name='schema-redoc'),
 ]

@@ -1,25 +1,28 @@
+from django.contrib.auth import get_user_model
 
-from rest_framework import status
-from rest_framework.response import Response
-from rest_framework.views import APIView
-from rest_framework.permissions import AllowAny
-from rest_framework.decorators import api_view, permission_classes
-from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+from rest_framework import viewsets, generics, permissions
+from rest_framework_simplejwt.views import TokenObtainPairView
+
 from .serializers import RegisterSerializer, UserSerializer
 
-class RegisterView(APIView):
-    permission_classes = [AllowAny]
+User = get_user_model()
 
-    def post(self, request):
-        serializer = RegisterSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        user = serializer.save()
-        return Response(UserSerializer(user).data, status=status.HTTP_201_CREATED)
+class UserViewSet(viewsets.ModelViewSet):
+    queryset = User.objects.all()
+    serializer_class = UserSerializer
+    permission_classes = [permissions.IsAdminUser]
+class RegisterView(generics.CreateAPIView):
+    serializer_class = RegisterSerializer
+    permission_classes = [permissions.AllowAny]
 
-class MeView(APIView):
-    def get(self, request):
-        return Response(UserSerializer(request.user).data)
 
-# JWT views are provided by simplejwt:
-# - TokenObtainPairView: /login/
-# - TokenRefreshView: /refresh/
+class LoginView(TokenObtainPairView):
+    permission_classes = [permissions.AllowAny]
+
+
+class MeView(generics.RetrieveAPIView):
+    serializer_class = UserSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_object(self):
+        return self.request.user

@@ -27,24 +27,28 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
 
-    # Third-party Apps
+    # Third-party apps
     "rest_framework",
-    "rest_framework.authtoken",
-    "rest_framework_simplejwt",
     "django_filters",
-    "corsheaders",  # Added: Crucial for local frontend development
+    "corsheaders",
 
-    # Local Apps
-    "apps.common", 
+    # Local apps
+    "apps.common",
     "apps.accounts",
-    "apps.tasks", 
+    "apps.tasks",
     "apps.notifications",
     "apps.home",
+    # "tasks",
+    # "accounts_users",
 
+    # "apps.accounts_users.apps.AccountsUsersConfig", 
 ]
 
+# AUTH_USER_MODEL = "accounts_users.CustomUser"
+AUTH_USER_MODEL="accounts.user"
+
 MIDDLEWARE = [
-    "corsheaders.middleware.CorsMiddleware", # Added: Must be near the top
+    "corsheaders.middleware.CorsMiddleware", 
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -59,7 +63,7 @@ ROOT_URLCONF = "config.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [BASE_DIR / "templates"], # Added: Looking for a global templates folder
+        "DIRS": [BASE_DIR / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -145,3 +149,4 @@ CELERY_ACCEPT_CONTENT = ['application/json']
 CELERY_TASK_SERIALIZER = 'json'
 CELERY_RESULT_SERIALIZER = 'json'
 CELERY_TIMEZONE = TIME_ZONE
+
